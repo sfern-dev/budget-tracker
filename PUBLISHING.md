@@ -28,6 +28,8 @@ This project is prepared for a Capacitor mobile wrapper. The current social logi
    - App Store Connect privacy answers.
    - Google Play Data safety answers.
 
+See `SANDBOX_TO_LIVE.md` for the exact sandbox testing and live-release checklist for sign-in and premium subscriptions.
+
 ## Local Build Commands
 
 The web bundle has already been generated in `www/`. Capacitor will package that folder into the native apps.

@@ -3,7 +3,7 @@ const path = require("path");
 
 const root = path.resolve(__dirname, "..");
 const output = path.join(root, "www");
-const files = ["index.html", "styles.css", "app.js", "privacy.html"];
+const files = ["index.html", "styles.css", "app-config.js", "integrations.js", "app.js", "privacy.html"];
 
 fs.rmSync(output, { recursive: true, force: true });
 fs.mkdirSync(output, { recursive: true });

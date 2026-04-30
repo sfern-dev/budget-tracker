@@ -37,6 +37,28 @@ Premium users can:
 
 Important: premium subscriptions are currently simulated locally. A production mobile app must connect to Apple App Store subscriptions and Google Play Billing before accepting real payments.
 
+## Sandbox to Live Setup
+
+The project includes a sandbox/live setup guide:
+
+[SANDBOX_TO_LIVE.md](SANDBOX_TO_LIVE.md)
+
+The main configuration file is:
+
+```text
+app-config.js
+```
+
+Current default mode:
+
+```js
+environment: "sandbox",
+authProvider: "demo",
+billingProvider: "demo"
+```
+
+This lets you test login and premium behavior locally without real payments. For production, connect Firebase Authentication and RevenueCat, then switch the providers away from `demo`.
+
 ## Social Login
 
 The app includes Google and Apple sign-in buttons as a front-end demo.
@@ -63,10 +85,13 @@ budget-tracker/
   index.html              Main app screen
   styles.css              App styling and responsive layout
   app.js                  Budget tracker logic
+  app-config.js           Sandbox/live provider configuration
+  integrations.js         Auth and billing integration wrapper
   privacy.html            Starter privacy policy page
   package.json            Capacitor project scripts and dependencies
   capacitor.config.json   Capacitor app configuration
   PUBLISHING.md           Android/iOS publishing plan
+  SANDBOX_TO_LIVE.md      Sign-in and premium setup guide
   scripts/
     build.js              Copies web files into the mobile build folder
   www/

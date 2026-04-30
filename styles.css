@@ -130,9 +130,14 @@ select {
   border-radius: 8px;
 }
 
-.account-strip div {
+.account-strip div,
+.status-stack {
   display: grid;
   gap: 3px;
+}
+
+.status-stack {
+  justify-items: end;
 }
 
 .account-strip span {
@@ -489,6 +494,10 @@ label,
   .top-actions {
     align-items: stretch;
     flex-direction: column;
+  }
+
+  .status-stack {
+    justify-items: start;
   }
 
   .plan-grid {

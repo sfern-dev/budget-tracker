@@ -29,7 +29,10 @@
           <strong id="accountName">Guest user</strong>
           <span id="planStatus">Free plan: 5 expenses per month and 1 saved budget.</span>
         </div>
-        <span id="usageStatus">0 of 5 expenses used</span>
+        <div class="status-stack">
+          <span id="usageStatus">0 of 5 expenses used</span>
+          <span id="environmentStatus">Sandbox mode</span>
+        </div>
       </section>
 
       <section class="summary-grid" aria-label="Monthly totals">
@@ -167,7 +170,7 @@
         <p class="modal-copy">Use social login to keep your premium access and expenses connected across devices.</p>
         <button id="googleLogin" class="button social-button" type="button">Continue with Google</button>
         <button id="appleLogin" class="button social-button dark" type="button">Continue with Apple</button>
-        <small class="fine-print">Demo mode signs in locally. Store release needs Firebase/Auth0 or native Google and Apple Sign In.</small>
+        <small class="fine-print">Sandbox mode signs in locally until Firebase, Google, and Apple credentials are configured.</small>
       </form>
     </dialog>
 
@@ -190,10 +193,12 @@
             <small>Most popular</small>
           </button>
         </div>
-        <small class="fine-print">Demo mode unlocks premium locally. Store release must use Apple and Google in-app subscriptions.</small>
+        <small class="fine-print">Sandbox mode unlocks premium locally until RevenueCat, App Store, and Play Billing products are configured.</small>
       </form>
     </dialog>
 
+    <script src="app-config.js"></script>
+    <script src="integrations.js"></script>
     <script src="app.js"></script>
   </body>
 </html>

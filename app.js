@@ -13,6 +13,7 @@ const els = {
   accountName: document.querySelector("#accountName"),
   planStatus: document.querySelector("#planStatus"),
   usageStatus: document.querySelector("#usageStatus"),
+  environmentStatus: document.querySelector("#environmentStatus"),
   budgetInput: document.querySelector("#budgetInput"),
   saveBudget: document.querySelector("#saveBudget"),
   budgetLimitMessage: document.querySelector("#budgetLimitMessage"),
@@ -227,9 +228,11 @@ function renderSummary(expenses) {
 function renderAccount() {
   const expensesUsed = monthExpenses().length;
   const premium = isPremium();
+  const services = window.BudgetTrackerServices;
   els.accountName.textContent = state.user ? state.user.name : "Guest user";
   els.authButton.textContent = state.user ? "Account" : "Sign In";
   els.upgradeButton.textContent = premium ? "Premium" : "Upgrade";
+  els.environmentStatus.textContent = services ? services.environmentLabel() : "Sandbox mode";
   els.planStatus.textContent = premium
     ? `Premium ${state.subscription.plan || "plan"}: unlimited expenses and budgets.`
     : `Free plan: ${FREE_EXPENSE_LIMIT} expenses per month and ${FREE_BUDGET_LIMIT} saved budget.`;
@@ -346,26 +349,28 @@ function openUpgrade(message) {
   }
 }
 
-function demoSocialLogin(provider) {
-  state.user = {
-    id: `${provider.toLowerCase()}-demo-user`,
-    name: `${provider} User`,
-    provider,
-  };
-  saveState();
-  els.authDialog.close();
-  render();
+async function socialLogin(provider) {
+  try {
+    const result = await window.BudgetTrackerServices.signIn(provider);
+    state.user = result.user;
+    saveState();
+    els.authDialog.close();
+    render();
+  } catch (error) {
+    alert(error.message || "Sign in is not configured yet.");
+  }
 }
 
-function activateDemoPremium(plan) {
-  state.subscription = {
-    tier: "premium",
-    plan,
-    activatedAt: new Date().toISOString(),
-  };
-  saveState();
-  els.upgradeDialog.close();
-  render();
+async function activatePremium(plan) {
+  try {
+    const result = await window.BudgetTrackerServices.purchase(plan);
+    state.subscription = result.subscription;
+    saveState();
+    els.upgradeDialog.close();
+    render();
+  } catch (error) {
+    alert(error.message || "Premium purchase is not configured yet.");
+  }
 }
 
 function render() {
@@ -394,10 +399,10 @@ function bindEvents() {
   els.filterCategory.addEventListener("change", renderExpenses);
   els.exportData.addEventListener("click", exportData);
   els.importData.addEventListener("change", importData);
-  els.googleLogin.addEventListener("click", () => demoSocialLogin("Google"));
-  els.appleLogin.addEventListener("click", () => demoSocialLogin("Apple"));
-  els.weeklyPlan.addEventListener("click", () => activateDemoPremium("weekly"));
-  els.monthlyPlan.addEventListener("click", () => activateDemoPremium("monthly"));
+  els.googleLogin.addEventListener("click", () => socialLogin("Google"));
+  els.appleLogin.addEventListener("click", () => socialLogin("Apple"));
+  els.weeklyPlan.addEventListener("click", () => activatePremium("weekly"));
+  els.monthlyPlan.addEventListener("click", () => activatePremium("monthly"));
 }
 
 els.dateInput.value = todayKey();
