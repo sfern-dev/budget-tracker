@@ -1,0 +1,6 @@
+{
+  "appId": "com.budgettracker.app",
+  "appName": "Budget Tracker",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}

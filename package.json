@@ -1,0 +1,23 @@
+{
+  "name": "budget-tracker-mobile",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Freemium daily budget tracker prepared for Android and iOS store builds.",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "cap:init": "npx cap init BudgetTracker com.budgettracker.app --web-dir=www",
+    "cap:add:android": "npx cap add android",
+    "cap:add:ios": "npx cap add ios",
+    "cap:sync": "npx cap sync",
+    "android": "npx cap open android",
+    "ios": "npx cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.0.0",
+    "@capacitor/core": "^8.0.0",
+    "@capacitor/ios": "^8.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.0.0"
+  }
+}

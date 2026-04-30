@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Daily Budget Tracker</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="topbar" aria-label="Budget summary">
+        <div>
+          <p class="eyebrow">Daily expenses</p>
+          <h1>Budget Tracker</h1>
+        </div>
+        <div class="top-actions">
+          <button id="authButton" class="button subtle-button" type="button">Sign In</button>
+          <button id="upgradeButton" class="button primary-button" type="button">Upgrade</button>
+          <div class="month-control">
+            <button class="icon-button" id="prevMonth" type="button" aria-label="Previous month">&lt;</button>
+            <input id="monthPicker" type="month" aria-label="Selected month" />
+            <button class="icon-button" id="nextMonth" type="button" aria-label="Next month">&gt;</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="account-strip" aria-label="Account status">
+        <div>
+          <strong id="accountName">Guest user</strong>
+          <span id="planStatus">Free plan: 5 expenses per month and 1 saved budget.</span>
+        </div>
+        <span id="usageStatus">0 of 5 expenses used</span>
+      </section>
+
+      <section class="summary-grid" aria-label="Monthly totals">
+        <article class="summary-card primary">
+          <span>Spent this month</span>
+          <strong id="spentTotal">LKR 0</strong>
+          <div class="budget-bar" aria-hidden="true">
+            <span id="budgetBar"></span>
+          </div>
+          <small id="budgetStatus">Set a monthly budget to start tracking.</small>
+        </article>
+        <article class="summary-card">
+          <span>Budget</span>
+          <strong id="budgetTotal">LKR 0</strong>
+          <small id="remainingTotal">Remaining: LKR 0</small>
+        </article>
+        <article class="summary-card">
+          <span>Transactions</span>
+          <strong id="transactionCount">0</strong>
+          <small id="dailyAverage">Daily average: LKR 0</small>
+        </article>
+        <article class="summary-card">
+          <span>Top category</span>
+          <strong id="topCategory">None</strong>
+          <small id="topCategoryAmount">LKR 0</small>
+        </article>
+      </section>
+
+      <section class="work-area">
+        <aside class="panel settings-panel" aria-label="Budget settings">
+          <h2>Monthly Setup</h2>
+          <label for="budgetInput">Budget amount</label>
+          <div class="input-row">
+            <span>LKR</span>
+            <input id="budgetInput" type="number" min="0" step="100" placeholder="75000" />
+          </div>
+          <button id="saveBudget" class="button primary-button" type="button">Save Budget</button>
+          <p id="budgetLimitMessage" class="limit-message"></p>
+
+          <div class="category-breakdown">
+            <div class="section-title">
+              <h2>Categories</h2>
+              <span id="categoryCount">0</span>
+            </div>
+            <div id="categoryList" class="category-list"></div>
+          </div>
+        </aside>
+
+        <section class="panel entry-panel" aria-label="Add expense">
+          <div class="section-title">
+            <h2>Add Expense</h2>
+            <span id="todayLabel"></span>
+          </div>
+          <form id="expenseForm" class="expense-form">
+            <label>
+              Amount
+              <div class="input-row">
+                <span>LKR</span>
+                <input id="amountInput" type="number" min="0.01" step="0.01" required placeholder="1200" />
+              </div>
+            </label>
+            <label>
+              Category
+              <select id="categoryInput" required>
+                <option value="Food">Food</option>
+                <option value="Transport">Transport</option>
+                <option value="Bills">Bills</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Health">Health</option>
+                <option value="Education">Education</option>
+                <option value="Entertainment">Entertainment</option>
+                <option value="Other">Other</option>
+              </select>
+            </label>
+            <label>
+              Date
+              <input id="dateInput" type="date" required />
+            </label>
+            <label class="wide">
+              Note
+              <input id="noteInput" type="text" maxlength="80" placeholder="Lunch, bus fare, electricity bill..." />
+            </label>
+            <button class="button primary-button wide" type="submit">Add Expense</button>
+            <p id="expenseLimitMessage" class="limit-message wide"></p>
+          </form>
+        </section>
+
+        <section class="panel list-panel" aria-label="Expense list">
+          <div class="section-title">
+            <h2>Transactions</h2>
+            <div class="actions">
+              <button id="exportData" class="button subtle-button" type="button">Export</button>
+              <label class="button subtle-button import-button" for="importData">Import</label>
+              <input id="importData" type="file" accept="application/json" />
+            </div>
+          </div>
+          <div class="filters">
+            <input id="searchInput" type="search" placeholder="Search notes or categories" aria-label="Search expenses" />
+            <select id="filterCategory" aria-label="Filter by category">
+              <option value="All">All categories</option>
+              <option value="Food">Food</option>
+              <option value="Transport">Transport</option>
+              <option value="Bills">Bills</option>
+              <option value="Shopping">Shopping</option>
+              <option value="Health">Health</option>
+              <option value="Education">Education</option>
+              <option value="Entertainment">Entertainment</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div id="expenseList" class="expense-list"></div>
+        </section>
+      </section>
+    </main>
+
+    <template id="expenseItemTemplate">
+      <article class="expense-item">
+        <div>
+          <strong class="expense-note"></strong>
+          <span class="expense-meta"></span>
+        </div>
+        <div class="expense-side">
+          <strong class="expense-amount"></strong>
+          <button class="delete-button" type="button" aria-label="Delete expense">&times;</button>
+        </div>
+      </article>
+    </template>
+
+    <dialog id="authDialog" class="modal">
+      <form method="dialog" class="modal-panel">
+        <div class="section-title">
+          <h2>Sign In</h2>
+          <button class="icon-button" value="cancel" aria-label="Close sign in" type="submit">&times;</button>
+        </div>
+        <p class="modal-copy">Use social login to keep your premium access and expenses connected across devices.</p>
+        <button id="googleLogin" class="button social-button" type="button">Continue with Google</button>
+        <button id="appleLogin" class="button social-button dark" type="button">Continue with Apple</button>
+        <small class="fine-print">Demo mode signs in locally. Store release needs Firebase/Auth0 or native Google and Apple Sign In.</small>
+      </form>
+    </dialog>
+
+    <dialog id="upgradeDialog" class="modal">
+      <form method="dialog" class="modal-panel">
+        <div class="section-title">
+          <h2>Go Premium</h2>
+          <button class="icon-button" value="cancel" aria-label="Close upgrade" type="submit">&times;</button>
+        </div>
+        <p class="modal-copy">Premium unlocks unlimited expenses, unlimited budgets, export/import, and future cloud sync.</p>
+        <div class="plan-grid">
+          <button id="weeklyPlan" class="plan-card" type="button">
+            <span>Weekly</span>
+            <strong>LKR 450</strong>
+            <small>Best for trying it out</small>
+          </button>
+          <button id="monthlyPlan" class="plan-card featured" type="button">
+            <span>Monthly</span>
+            <strong>LKR 1,250</strong>
+            <small>Most popular</small>
+          </button>
+        </div>
+        <small class="fine-print">Demo mode unlocks premium locally. Store release must use Apple and Google in-app subscriptions.</small>
+      </form>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>
